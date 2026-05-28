@@ -1,0 +1,38 @@
+# =============================================================================
+# Runtime dependencies for the PBF-EB Defect Detection project.
+# =============================================================================
+# PyTorch / TorchVision are intentionally NOT listed here.  Install them first
+# from the official PyTorch wheel index that matches your CUDA / CPU setup:
+#
+#     https://pytorch.org/get-started/locally/
+#
+# Example (CPU only):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#
+# Example (CUDA 12.1):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#
+# Then run:
+#     pip install -r requirements.txt
+# -----------------------------------------------------------------------------
+
+# Numerical / image stack.
+numpy>=1.24,<3.0
+pillow>=10.0
+opencv-python>=4.8
+
+# Plotting & configuration.
+matplotlib>=3.7
+pyyaml>=6.0
+
+# Progress bars used by the Faster R-CNN training loop.
+tqdm>=4.65
+
+# COCO evaluation tooling required by the Faster R-CNN engine.
+pycocotools>=2.0.7
+
+# YOLO training / validation / prediction.
+ultralytics>=8.1,<9.0
+
+# Bayesian hyperparameter optimization for Faster R-CNN.
+scikit-learn>=1.3

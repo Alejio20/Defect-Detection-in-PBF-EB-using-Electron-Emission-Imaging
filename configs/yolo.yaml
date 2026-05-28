@@ -1,0 +1,105 @@
+# Global random seed for reproducible YOLO runs when possible.
+# Change this when you want a different randomized training run.
+seed: 42
+
+training:
+  # YOLO model checkpoint or architecture to start from.
+  # `yolo11s.pt` is the small pretrained baseline used by the project.
+  model: yolo11s.pt
+
+  # Number of full passes over the training split.
+  epochs: 10
+
+  # Input image size used by Ultralytics during training and validation.
+  # Larger sizes preserve more detail but increase memory and training time.
+  imgsz: 512
+
+  # Images per optimization step.
+  # Increase only if your device has enough memory.
+  batch: 16
+
+  # Early-stopping patience measured in epochs without validation improvement.
+  patience: 20
+
+  # Number of worker processes used for data loading.
+  workers: 4
+
+  # Training device.
+  # Use `cpu`, `cuda`, or a GPU index like `0`.
+  device: cpu
+
+  # Optimizer selection passed to Ultralytics.
+  # Supported options in the local Ultralytics 8.4.30 install:
+  # `auto`, `SGD`, `Adam`, `AdamW`, `Adamax`, `NAdam`, `RAdam`, `RMSProp`, `MuSGD`.
+  # `auto` lets the library choose a sensible default for the run.
+  optimizer: auto
+
+  # Initial learning rate at the start of training.
+  lr0: 0.01
+
+  # Final learning-rate multiplier used by Ultralytics scheduling.
+  # A smaller value means the learning rate decays more aggressively by the end.
+  lrf: 0.01
+
+  # L2 regularization strength applied during optimization.
+  weight_decay: 0.0005
+
+  # Number of warmup epochs used to ramp up training smoothly at the start.
+  warmup_epochs: 3.0
+
+  # If true, use cosine learning-rate decay instead of a linear schedule.
+  cos_lr: true
+
+  # If true, cache dataset images in RAM/disk for faster repeated access.
+  # Useful on fast machines, but can increase memory or storage usage.
+  cache: false
+
+  # Name of the run folder created inside the chosen output directory.
+  project_name: pbfeb_yolo
+
+  # If true, allow Ultralytics to reuse an existing run directory name.
+  exist_ok: true
+
+augmentation:
+  # Augmentation stays intentionally mild to avoid distorting signal-derived imagery.
+  # Hue jitter amount.
+  hsv_h: 0.0
+
+  # Saturation jitter amount.
+  hsv_s: 0.0
+
+  # Brightness/value jitter amount.
+  hsv_v: 0.0
+
+  # Random rotation range in degrees.
+  degrees: 0.0
+
+  # Fractional x/y translation range.
+  # Example: 0.05 allows shifts up to 5% of image size.
+  translate: 0.0
+
+  # Random scaling range.
+  # Example: 0.10 allows roughly +/-10% scale variation.
+  scale: 0.0
+
+  # Random shear transform strength.
+  shear: 0.0
+
+  # Random perspective warp strength.
+  perspective: 0.0
+
+  # Probability of vertical flipping.
+  flipud: 0.0
+
+  # Probability of horizontal flipping.
+  fliplr: 0.0
+
+  # Probability of mosaic augmentation.
+  # Kept off here because it can substantially alter defect context.
+  mosaic: 0.0
+
+  # Probability of mixup augmentation.
+  mixup: 0.0
+
+  # Probability of copy-paste augmentation.
+  copy_paste: 0.0

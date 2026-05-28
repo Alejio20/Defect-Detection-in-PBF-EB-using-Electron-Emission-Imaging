@@ -1,0 +1,190 @@
+# Global random seed used by Python, NumPy, and PyTorch.
+# Change this when you want a different randomized training run.
+seed: 42
+
+dataset:
+  # Foreground classes to keep from the COCO export.
+  # The dataset loader remaps these to contiguous labels starting at 1.
+  class_names:
+    - pore
+    - swelling
+
+training:
+  # Number of full passes over the training split.
+  epochs: 5
+
+  # Stop early if validation mAP50 does not improve for this many consecutive epochs.
+  # Set to 0 to disable early stopping.
+  patience: 10
+
+  # Images per optimization step.
+  # Faster R-CNN is memory-heavy, so small batch sizes are normal.
+  batch_size: 4
+
+  # Number of worker processes used by the DataLoader.
+  # Higher values can improve throughput if your machine can support them.
+  num_workers: 4
+
+  # Optimizer selection for Faster R-CNN.
+  # Supported options: `auto`, `SGD`, `Adam`, `AdamW`, `Adamax`, `NAdam`, `RAdam`, `RMSProp`, `MuSGD`.
+  # `auto` preserves the original default by resolving to SGD.
+  optimizer: SGD
+
+  # Initial learning rate.
+  # Larger values train faster but can make optimization unstable.
+  learning_rate: 0.005
+
+  # Momentum term for SGD/RMSProp and the fallback beta1 for Adam-like optimizers.
+  # Helps smooth updates and can improve convergence speed.
+  momentum: 0.9
+
+  # First beta used by Adam, AdamW, Adamax, NAdam, and RAdam.
+  # This usually matches momentum.
+  beta1: 0.9
+
+  # Second beta used by Adam-like optimizers.
+  beta2: 0.999
+
+  # Small numerical-stability constant used by Adam-like and RMSProp optimizers.
+  eps: 0.00000001
+
+  # Enable Nesterov momentum when using SGD.
+  nesterov: false
+
+  # Exponential smoothing constant used by RMSProp.
+  rmsprop_alpha: 0.99
+
+  # L2 regularization strength applied by the optimizer.
+  # Helps reduce overfitting by discouraging very large weights.
+  weight_decay: 0.0005
+
+  # Scheduler selection for the learning rate.
+  # `step` keeps the original behavior. `auto` chooses `cosine` when `cos_lr`
+  # is true, otherwise it chooses `linear`.
+  scheduler: step
+
+  # If true, `scheduler: auto` uses cosine decay instead of linear decay.
+  cos_lr: false
+
+  # Final learning-rate multiplier used by the linear and cosine schedulers.
+  # Example: 0.01 means "end at 1% of the starting learning rate".
+  lrf: 0.01
+
+  # Warm up the learning rate for this many epochs before the main scheduler runs.
+  # Faster R-CNN updates learning rate once per epoch, so values are rounded up.
+  warmup_epochs: 0.0
+
+  # Starting factor used at the beginning of warmup.
+  warmup_start_factor: 0.1
+
+  # After this many epochs, the step scheduler reduces the learning rate once.
+  lr_step_size: 12
+
+  # Factor applied when the step scheduler updates the learning rate.
+  # Example: 0.1 means "drop lr to 10% of its previous value".
+  lr_gamma: 0.1
+
+  # Enable automatic mixed precision on CUDA to reduce memory usage and often speed up training.
+  # Has no effect when running on CPU.
+  amp: true
+
+  # Maximum gradient norm after clipping.
+  # Prevents unstable gradient spikes during training.
+  grad_clip_norm: 5.0
+
+  # How often the training loop updates the tqdm loss display.
+  print_freq: 20
+
+  # If true, use image-level weighted sampling so images containing rare classes are seen more often.
+  weighted_sampler: true
+
+  # Minimum prediction confidence kept during COCO evaluation.
+  # Lower values include more boxes; higher values are stricter.
+  score_threshold_eval: 0.05
+
+model:
+  # If true, initialize the backbone with ImageNet-pretrained weights.
+  pretrained: true
+
+  # Number of ResNet backbone stages left trainable.
+  # Lower values freeze more of the backbone; higher values fine-tune more layers.
+  trainable_backbone_layers: 3
+
+  # Shortest image side after internal TorchVision resizing.
+  # Here min and max are equal, so inference/training use a fixed 512-pixel scale.
+  min_size: 512
+
+  # Longest image side after internal TorchVision resizing.
+  max_size: 512
+
+  # Maximum number of final detections returned per image.
+  detections_per_image: 100
+
+augmentation:
+  # Keep augmentation conservative because the images are physically meaningful reconstructions.
+  # Probability of applying a left-right flip to a training image and its boxes.
+  horizontal_flip_prob: 0.0
+
+bayes_optimization:
+  # Number of Bayesian-search trials to run.
+  trials: 15
+
+  # Random warm-up trials before the Gaussian-process surrogate is used.
+  startup_trials: 5
+
+  # Number of random candidate configurations scored by Expected Improvement.
+  candidate_pool_size: 256
+
+  # Per-trial training budget used during the search phase.
+  # Keep this smaller than the final training budget so the search stays practical.
+  epochs_per_trial: 6
+
+  # Validation metric optimized by the Bayesian search.
+  # Supported: mAP, mAP50, mAP75, AR_100, precision, recall, f1
+  objective_metric: mAP
+
+  # After the search, retrain the best configuration with the full pipeline.
+  refit_best: false
+
+  # Optional override for the final refit length. Set to null to reuse training.epochs.
+  refit_epochs: null
+
+  # Search spaces for the most influential Faster R-CNN hyperparameters.
+  parameters:
+    training.learning_rate:
+      type: float
+      low: 0.00001
+      high: 0.005
+      log: true
+
+    training.weight_decay:
+      type: float
+      low: 0.000001
+      high: 0.001
+      log: true
+
+    training.momentum:
+      type: float
+      low: 0.85
+      high: 0.99
+
+    model.trainable_backbone_layers:
+      type: int
+      low: 1
+      high: 5
+
+    model.min_size:
+      type: categorical
+      choices: [512]
+
+    model.max_size:
+      type: match
+      target: model.min_size
+
+    training.weighted_sampler:
+      type: categorical
+      choices: [true, false]
+
+    augmentation.horizontal_flip_prob:
+      type: categorical
+      choices: [0.0]

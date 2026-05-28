@@ -1,0 +1,36 @@
+{
+  "augmentation": {
+    "copy_paste": 0.0,
+    "degrees": 0.0,
+    "fliplr": 0.0,
+    "flipud": 0.0,
+    "hsv_h": 0.0,
+    "hsv_s": 0.0,
+    "hsv_v": 0.0,
+    "mixup": 0.0,
+    "mosaic": 0.0,
+    "perspective": 0.0,
+    "scale": 0.0,
+    "shear": 0.0,
+    "translate": 0.0
+  },
+  "seed": 42,
+  "training": {
+    "batch": 64,
+    "cache": true,
+    "cos_lr": true,
+    "device": "cuda",
+    "epochs": 500,
+    "exist_ok": true,
+    "imgsz": 512,
+    "lr0": "1e-4",
+    "lrf": 0.01,
+    "model": "yolo11s.pt",
+    "optimizer": "AdamW",
+    "patience": 80,
+    "project_name": "pbfeb_yolo",
+    "warmup_epochs": 3.0,
+    "weight_decay": 0.0005,
+    "workers": 4
+  }
+}
