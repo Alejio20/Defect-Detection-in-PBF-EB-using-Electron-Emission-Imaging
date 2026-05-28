@@ -68,7 +68,7 @@ across both model families.
 
 The reference YOLO baseline trained with this pipeline reaches the following
 metrics on the held-out **test** split (full numbers in
-[`result/evaluation/test_metrics.json`](result/evaluation/test_metrics.json)):
+[`result/yolo/evaluation/test_metrics.json`](result/yolo/evaluation/test_metrics.json)):
 
 | Metric            | Value     |
 | ----------------- | --------: |
@@ -89,28 +89,28 @@ Numbers next to a box are the confidence score.
 <table>
   <tr>
     <td align="center">
-      <a href="result/yolo_predictions/predictions/ABC-capture-20260209-182038-106_sum_png.rf.13fcb285553d57cb8ae22ffc7b0d4a23.png">
-        <img src="result/yolo_predictions/predictions/ABC-capture-20260209-182038-106_sum_png.rf.13fcb285553d57cb8ae22ffc7b0d4a23.png" width="380" alt="Multiple pore detections on diamond specimens (sum modality)">
+      <a href="result/yolo/yolo_predictions/predictions/ABC-capture-20260209-182038-106_sum_png.rf.13fcb285553d57cb8ae22ffc7b0d4a23.png">
+        <img src="result/yolo/yolo_predictions/predictions/ABC-capture-20260209-182038-106_sum_png.rf.13fcb285553d57cb8ae22ffc7b0d4a23.png" width="380" alt="Multiple pore detections on diamond specimens (sum modality)">
       </a><br/>
       <sub><b>Multiple pores</b> on diamond specimens (<code>sum</code> modality).</sub>
     </td>
     <td align="center">
-      <a href="result/yolo_predictions/predictions/ABC-capture-20260213-145525-462_topo02_13_png.rf.54b0b10c40e42d294f2ea81fff8984de.png">
-        <img src="result/yolo_predictions/predictions/ABC-capture-20260213-145525-462_topo02_13_png.rf.54b0b10c40e42d294f2ea81fff8984de.png" width="380" alt="Cluster of swelling detections on a round specimen (topology modality)">
+      <a href="result/yolo/yolo_predictions/predictions/ABC-capture-20260213-145525-462_topo02_13_png.rf.54b0b10c40e42d294f2ea81fff8984de.png">
+        <img src="result/yolo/yolo_predictions/predictions/ABC-capture-20260213-145525-462_topo02_13_png.rf.54b0b10c40e42d294f2ea81fff8984de.png" width="380" alt="Cluster of swelling detections on a round specimen (topology modality)">
       </a><br/>
       <sub><b>Cluster of swelling</b> on a round specimen (<code>topo02_13</code> modality).</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="result/yolo_predictions/predictions/ABC-capture-20260213-210934-943_sum_png.rf.461355c52d873c1cc62ce628847c7853.png">
-        <img src="result/yolo_predictions/predictions/ABC-capture-20260213-210934-943_sum_png.rf.461355c52d873c1cc62ce628847c7853.png" width="380" alt="Single pore detection on round specimen (sum modality)">
+      <a href="result/yolo/yolo_predictions/predictions/ABC-capture-20260213-210934-943_sum_png.rf.461355c52d873c1cc62ce628847c7853.png">
+        <img src="result/yolo/yolo_predictions/predictions/ABC-capture-20260213-210934-943_sum_png.rf.461355c52d873c1cc62ce628847c7853.png" width="380" alt="Single pore detection on round specimen (sum modality)">
       </a><br/>
       <sub><b>Pore detection</b> on a round specimen (<code>sum</code> modality).</sub>
     </td>
     <td align="center">
-      <a href="result/yolo_predictions/predictions/ABC-capture-20260209-211631-942_topo01_23_png.rf.5a0305ced5ec132eaaeb1dd4720259dd.png">
-        <img src="result/yolo_predictions/predictions/ABC-capture-20260209-211631-942_topo01_23_png.rf.5a0305ced5ec132eaaeb1dd4720259dd.png" width="380" alt="Swelling detection on diamond specimens (topology modality)">
+      <a href="result/yolo/yolo_predictions/predictions/ABC-capture-20260209-211631-942_topo01_23_png.rf.5a0305ced5ec132eaaeb1dd4720259dd.png">
+        <img src="result/yolo/yolo_predictions/predictions/ABC-capture-20260209-211631-942_topo01_23_png.rf.5a0305ced5ec132eaaeb1dd4720259dd.png" width="380" alt="Swelling detection on diamond specimens (topology modality)">
       </a><br/>
       <sub><b>Swelling detection</b> on diamond specimens (<code>topo01_23</code> modality).</sub>
     </td>
@@ -118,29 +118,29 @@ Numbers next to a box are the confidence score.
 </table>
 
 > The full set of test predictions is available under
-> [`result/yolo_predictions/predictions/`](result/yolo_predictions/predictions).
+> [`result/yolo/yolo_predictions/predictions/`](result/yolo/yolo_predictions/predictions).
 
 ### Quantitative evaluation
 
 <table>
   <tr>
     <td align="center">
-      <a href="result/evaluation/BoxPR_curve.png">
-        <img src="result/evaluation/BoxPR_curve.png" width="380" alt="Precision-recall curve on the test split">
+      <a href="result/yolo/evaluation/BoxPR_curve.png">
+        <img src="result/yolo/evaluation/BoxPR_curve.png" width="380" alt="Precision-recall curve on the test split">
       </a><br/>
       <sub><b>Precision-recall curve</b> on the test split (per-class plus aggregate).</sub>
     </td>
     <td align="center">
-      <a href="result/evaluation/confusion_matrix_normalized.png">
-        <img src="result/evaluation/confusion_matrix_normalized.png" width="380" alt="Normalised confusion matrix on the test split">
+      <a href="result/yolo/evaluation/confusion_matrix_normalized.png">
+        <img src="result/yolo/evaluation/confusion_matrix_normalized.png" width="380" alt="Normalised confusion matrix on the test split">
       </a><br/>
       <sub><b>Normalised confusion matrix</b> on the test split.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <a href="result/training/pbfeb_yolo/training_charts/validation_metrics.png">
-        <img src="result/training/pbfeb_yolo/training_charts/validation_metrics.png" width="780" alt="Validation metrics over the YOLO training run">
+      <a href="result/yolo/training/pbfeb_yolo/training_charts/validation_metrics.png">
+        <img src="result/yolo/training/pbfeb_yolo/training_charts/validation_metrics.png" width="780" alt="Validation metrics over the YOLO training run">
       </a><br/>
       <sub><b>Validation Precision / Recall / mAP50 / mAP50-95</b> across the YOLO training run.</sub>
     </td>
